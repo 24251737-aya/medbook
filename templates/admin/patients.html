@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Пациенттер{% endblock %}
+{% block content %}
+<h1>Әкімші панелі</h1>
+{% include "admin/_tabs.html" %}
+<h2>Пациенттер ({{ rows|length }})</h2>
+<div class="card" style="padding:0"><div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Аты-жөні</th><th>Email</th><th>Телефон</th><th>ЖСН</th><th>Тіркелген</th><th>Белсенді / барлығы</th></tr></thead>
+  <tbody>
+  {% for u in rows %}
+    <tr><td><b>{{ u.full_name }}</b></td><td>{{ u.email }}</td><td>{{ u.phone or '—' }}</td><td>{{ u.iin or '—' }}</td>
+        <td class="muted">{{ u.created_at[:10] }}</td><td>{{ u.active or 0 }} / {{ u.total }}</td></tr>
+  {% else %}<tr><td colspan="6" class="empty">Пациент жоқ.</td></tr>{% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

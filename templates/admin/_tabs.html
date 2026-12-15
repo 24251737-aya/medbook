@@ -1,0 +1,8 @@
+{% set ep = request.endpoint %}
+<div class="admin-tabs">
+  <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if ep == 'admin_dashboard' }}">📊 Шолу</a>
+  <a href="{{ url_for('admin_doctors') }}" class="{{ 'active' if ep in ('admin_doctors', 'admin_doctor_form') }}">👩‍⚕️ Дәрігерлер</a>
+  <a href="{{ url_for('admin_schedule') }}" class="{{ 'active' if ep == 'admin_schedule' }}">🗓 Қабылдау кестесі</a>
+  <a href="{{ url_for('admin_appointments') }}" class="{{ 'active' if ep == 'admin_appointments' }}">📋 Жазылулар</a>
+  <a href="{{ url_for('admin_patients') }}" class="{{ 'active' if ep == 'admin_patients' }}">👥 Пациенттер</a>
+</div>

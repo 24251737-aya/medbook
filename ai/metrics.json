@@ -1,0 +1,52 @@
+{
+  "specialty_model": {
+    "rows": 450,
+    "classes": 10,
+    "train_rows": 360,
+    "test_rows": 90,
+    "comparison": {
+      "Naive Bayes": {
+        "test_accuracy": 0.711,
+        "cv_accuracy": 0.749
+      },
+      "Логистикалық регрессия": {
+        "test_accuracy": 0.744,
+        "cv_accuracy": 0.798
+      },
+      "KNN (k=5)": {
+        "test_accuracy": 0.589,
+        "cv_accuracy": 0.622
+      },
+      "Шешімдер ағашы": {
+        "test_accuracy": 0.5,
+        "cv_accuracy": 0.531
+      }
+    },
+    "accuracy": 0.744
+  },
+  "intent_model": {
+    "rows": 630,
+    "classes": 11,
+    "train_rows": 504,
+    "test_rows": 126,
+    "comparison": {
+      "Naive Bayes": {
+        "test_accuracy": 0.913,
+        "cv_accuracy": 0.913
+      },
+      "Логистикалық регрессия": {
+        "test_accuracy": 0.897,
+        "cv_accuracy": 0.932
+      },
+      "KNN (k=5)": {
+        "test_accuracy": 0.81,
+        "cv_accuracy": 0.883
+      },
+      "Шешімдер ағашы": {
+        "test_accuracy": 0.698,
+        "cv_accuracy": 0.754
+      }
+    },
+    "accuracy": 0.897
+  }
+}

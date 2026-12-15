@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<div class="form" style="max-width:560px">
+  <p><a href="{{ url_for('cabinet') if user.role == 'patient' else url_for('admin_dashboard') }}">← Кабинетке оралу</a></p>
+  <div class="card stack">
+    <h1>Профильді өңдеу</h1>
+    <form method="post">
+      <div class="field"><label for="full_name">Аты-жөні</label><input type="text" id="full_name" name="full_name" value="{{ user.full_name }}" required></div>
+      <div class="field"><label>Email</label><input type="email" value="{{ user.email }}" disabled><div class="hint">Email өзгертілмейді — ол логин ретінде қолданылады.</div></div>
+      <div class="grid grid-2">
+        <div class="field"><label for="phone">Телефон</label><input type="tel" id="phone" name="phone" value="{{ user.phone }}"></div>
+        <div class="field"><label for="birth_date">Туған күні</label><input type="date" id="birth_date" name="birth_date" value="{{ user.birth_date or '' }}"></div>
+      </div>
+      <div class="field"><label for="iin">ЖСН (ИИН)</label><input type="text" id="iin" name="iin" value="{{ user.iin or '' }}" maxlength="12" pattern="\d{12}" placeholder="12 сан"></div>
+      <div class="field"><label for="new_password">Жаңа құпиясөз</label><input type="password" id="new_password" name="new_password" minlength="6"><div class="hint">Өзгерткіңіз келмесе, бос қалдырыңыз.</div></div>
+      <button class="btn btn-primary btn-lg">Сақтау</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

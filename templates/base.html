@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MedBook{% endblock %} · MedBook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f766e'/><path d='M42 20h16v22h22v16H58v22H42V58H20V42h22z' fill='white'/></svg>">
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <a href="{{ url_for('index') }}" class="logo"><div class="logo-mark">+</div><span>Med<b>Book</b></span></a>
+    {% set ep = request.endpoint or '' %}
+    <nav class="nav">
+      <a href="{{ url_for('index') }}" class="{{ 'active' if ep == 'index' }}">Басты бет</a>
+      <a href="{{ url_for('doctors') }}" class="{{ 'active' if ep in ('doctors', 'doctor', 'book') }}">Дәрігерлер</a>
+      <a href="{{ url_for('assistant_page') }}" class="{{ 'active' if ep == 'assistant_page' }}">🤖 ЖИ көмекші</a>
+      {% if user and user.role == 'patient' %}
+        <a href="{{ url_for('cabinet') }}" class="{{ 'active' if ep in ('cabinet', 'profile', 'edit_appointment') }}">Жеке кабинет</a>
+      {% elif user and user.role == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if ep.startswith('admin') }}">Әкімші панелі</a>
+      {% endif %}
+    </nav>
+    <div class="userbox">
+      {% if user %}
+        <div class="who"><b>{{ user.full_name }}</b>{{ 'Әкімші' if user.role == 'admin' else 'Пациент' }}</div>
+        <a class="btn btn-sm" href="{{ url_for('logout') }}">Шығу</a>
+      {% else %}
+        <a class="btn btn-sm" href="{{ url_for('login') }}">Кіру</a>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('register') }}">Тіркелу</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flashes">{% for cat, m in messages %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="container">
+    <div><b>MedBook</b> — медициналық жазылу жүйесі (MVP). «Жасанды интеллект жүйелері» пәні бойынша жобалық емтихан.</div>
+    <div>📞 {{ clinic.phone }} · 🕘 {{ clinic.hours }}</div>
+  </div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

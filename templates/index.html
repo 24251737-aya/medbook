@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Басты бет{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Дәрігерге онлайн жазылу — 1 минутта</h1>
+    <p>Маманды таңдаңыз, бос уақытты көріңіз және кезексіз жазылыңыз. Қай дәрігерге бару керегін білмесеңіз — ЖИ көмекшісі белгілеріңіз бойынша ұсынады.</p>
+    <form class="search" action="{{ url_for('doctors') }}">
+      <input type="text" name="q" placeholder="Дәрігердің аты-жөні немесе мамандық...">
+      <button class="btn btn-primary">Іздеу</button>
+    </form>
+    <div class="hero-stats">
+      <div><b>{{ stats.doctors }}</b><span>дәрігер</span></div>
+      <div><b>{{ stats.specialties }}</b><span>мамандық</span></div>
+      <div><b>{{ stats.free }}</b><span>бос уақыт</span></div>
+    </div>
+  </div>
+  <div class="hero-ai">
+    <div class="row" style="margin-bottom:12px"><b>🤖 ЖИ көмекшісі</b><span class="small" style="color:#bfeae4">scikit-learn моделі</span></div>
+    <div class="stack" style="display:flex;flex-direction:column;gap:10px">
+      <div class="bubble me" style="align-self:flex-end">Екі күннен бері тісім қақсап ауырады</div>
+      <div class="bubble bot">«Стоматолог» маманына көрінуді ұсынамын (сенімділік 80%+). Ең жақын бос уақыттар төменде 👇</div>
+    </div>
+    <a href="{{ url_for('assistant_page') }}" class="btn btn-lg btn-block" style="margin-top:16px">Көмекшіден сұрау →</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Мамандықтар</h2><a href="{{ url_for('doctors') }}">Барлық дәрігерлер →</a></div>
+  <div class="grid grid-5">
+    {% for s in specialties %}
+    <a class="card spec" href="{{ url_for('doctors', specialty=s.id) }}">
+      <div class="ico">{{ s.icon }}</div>
+      <div><b>{{ s.name }}</b><span class="small muted">{{ s.doctors }} дәрігер</span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section grid grid-3">
+  <div class="card"><h3>1. Маманды таңдаңыз</h3><p class="muted">Дәрігерлер тізімінен немесе ЖИ көмекшісінің ұсынысы бойынша.</p></div>
+  <div class="card"><h3>2. Бос уақытты басыңыз</h3><p class="muted">Кесте нақты уақытта жаңарады: бос емес уақыт көрсетілмейді.</p></div>
+  <div class="card"><h3>3. Жазылуды растаңыз</h3><p class="muted">Жазылу жеке кабинетте сақталады: өзгертуге немесе болдырмауға болады.</p></div>
+</section>
+{% endblock %}

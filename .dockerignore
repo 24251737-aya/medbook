@@ -1,0 +1,6 @@
+.venv
+venv
+__pycache__
+medbook.db
+.pytest_cache
+.git

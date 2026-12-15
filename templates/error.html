@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Қате {{ code }}{% endblock %}
+{% block content %}
+<div class="card empty" style="max-width:520px;margin:40px auto">
+  <h1 style="font-size:56px;color:var(--primary)">{{ code }}</h1>
+  <p>{{ text }}</p>
+  <a class="btn btn-primary" href="{{ url_for('index') }}">Басты бетке</a>
+</div>
+{% endblock %}

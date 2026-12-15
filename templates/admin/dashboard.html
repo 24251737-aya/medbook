@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Әкімші панелі{% endblock %}
+{% block content %}
+<h1>Әкімші панелі</h1>
+{% include "admin/_tabs.html" %}
+<div class="grid grid-4">
+  <div class="card stat"><div class="n">{{ counts.doctors }}</div><div class="l">Белсенді дәрігер</div></div>
+  <div class="card stat"><div class="n">{{ counts.patients }}</div><div class="l">Тіркелген пациент</div></div>
+  <div class="card stat"><div class="n">{{ counts.upcoming }}</div><div class="l">Алдағы жазылу</div></div>
+  <div class="card stat"><div class="n">{{ counts.ai }}</div><div class="l">ЖИ-ге қойылған сұрақ</div></div>
+</div>
+
+<div class="grid grid-2 section">
+  <div class="card">
+    <h3>Мамандықтар бойынша жазылулар</h3>
+    {% set mx = (by_spec|map(attribute='c')|max) if by_spec else 1 %}
+    <div class="bars">
+      {% for r in by_spec %}
+      <div class="bar-row"><span>{{ r.icon }} {{ r.specialty }}</span><div class="track"><div class="fill" style="width:{{ (r.c / mx * 100)|round }}%"></div></div><b>{{ r.c }}</b></div>
+      {% else %}<p class="muted">Деректер жоқ.</p>{% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <h3>Алдағы 7 күндегі жүктеме</h3>
+    {% set wm = [week|map(attribute='c')|max, 1]|max %}
+    <div class="cols">
+      {% for w in week %}{% set sd = w.date|shortdate %}
+      <div class="col"><b>{{ w.c }}</b><i style="height:{{ (w.c / wm * 100)|round }}%"></i><span>{{ sd.day }} {{ sd.month }}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="grid section" style="grid-template-columns: 1.3fr 1fr">
+  <div class="card" style="padding:0">
+    <div style="padding:18px 20px 6px"><h3>🤖 ЖИ көмекшісінің соңғы сұрақтары</h3></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Сұрақ</th><th>Ниет</th><th>Ұсынылған маман</th><th>Сенімділік</th></tr></thead>
+      <tbody>
+      {% for l in logs %}
+        <tr><td>{{ l.question }}</td><td><span class="badge {{ 'red' if l.intent == 'emergency' else 'gray' if l.intent == 'unknown' else 'blue' }}">{{ l.intent }}</span></td>
+            <td>{{ l.specialty or '—' }}</td><td>{{ ((l.confidence or 0) * 100)|round|int }}%</td></tr>
+      {% else %}<tr><td colspan="4" class="empty">Сұрақ әлі жоқ.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>ЖИ моделінің сапасы</h3>
+    {% if metrics %}
+      {% for key, title in [('specialty_model', 'Маман болжау моделі'), ('intent_model', 'Ниет анықтау моделі')] %}{% set m = metrics[key] %}
+      <p class="small muted" style="margin:10px 0 4px"><b style="color:var(--ink)">{{ title }}</b> · {{ m.rows }} мысал, {{ m.classes }} класс (тест: {{ m.test_rows }})</p>
+      <table class="table metric-table small">
+        <thead><tr><th>Алгоритм</th><th>Тест</th><th>5-fold CV</th></tr></thead>
+        <tbody>{% for name, r in m.comparison.items() %}
+          <tr class="{{ 'best' if name == 'Логистикалық регрессия' }}"><td>{{ name }}</td><td>{{ (r.test_accuracy * 100)|round(1) }}%</td><td>{{ (r.cv_accuracy * 100)|round(1) }}%</td></tr>
+        {% endfor %}</tbody>
+      </table>
+      {% endfor %}
+      <p class="hint">Жүйеде логистикалық регрессия қолданылады (жасыл жол). Қайта есептеу: <code>python -m ai.train</code></p>
+    {% else %}
+      <p class="muted">Метрика әлі есептелмеген. Терминалда: <code>python -m ai.train</code></p>
+    {% endif %}
+    {% if ai_specs %}<p class="small muted" style="margin-top:14px">ЖИ жиі ұсынған мамандар: {% for r in ai_specs %}<b style="color:var(--ink)">{{ r.specialty }}</b> ({{ r.c }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

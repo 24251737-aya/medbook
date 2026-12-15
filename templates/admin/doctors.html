@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Дәрігерлерді басқару{% endblock %}
+{% block content %}
+<h1>Әкімші панелі</h1>
+{% include "admin/_tabs.html" %}
+<div class="section-head"><h2>Дәрігерлер ({{ rows|length }})</h2><a class="btn btn-primary" href="{{ url_for('admin_doctor_form') }}">+ Дәрігер қосу</a></div>
+<div class="card" style="padding:0"><div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Дәрігер</th><th>Мамандық</th><th>Тәжірибе</th><th>Кабинет</th><th>Алдағы жазылу</th><th>Күйі</th><th></th></tr></thead>
+  <tbody>
+  {% for d in rows %}
+    <tr>
+      <td><div class="row" style="flex-wrap:nowrap"><div class="avatar" style="width:36px;height:36px;font-size:13px">{{ initials(d.full_name) }}</div><a href="{{ url_for('doctor', doctor_id=d.id) }}"><b>{{ d.full_name }}</b></a></div></td>
+      <td>{{ d.icon }} {{ d.specialty }}</td><td>{{ d.experience_years }} жыл</td><td>{{ d.room }}</td><td>{{ d.upcoming }}</td>
+      <td>{% if d.is_active %}<span class="badge green">Белсенді</span>{% else %}<span class="badge gray">Белсенді емес</span>{% endif %}</td>
+      <td style="white-space:nowrap">
+        <a class="btn btn-sm" href="{{ url_for('admin_schedule', doctor_id=d.id) }}">Кесте</a>
+        <a class="btn btn-sm" href="{{ url_for('admin_doctor_form', doctor_id=d.id) }}">Өңдеу</a>
+        <form method="post" action="{{ url_for('admin_doctor_delete', doctor_id=d.id) }}" class="inline"
+              onsubmit="return confirm('{{ d.full_name }} дәрігерін жою керек пе? Оның кестесі де жойылады.')">
+          <button class="btn btn-sm btn-danger">Жою</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

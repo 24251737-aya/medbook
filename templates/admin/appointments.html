@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Жазылулар{% endblock %}
+{% block content %}
+<h1>Әкімші панелі</h1>
+{% include "admin/_tabs.html" %}
+<form class="row" style="margin-bottom:16px">
+  <select name="status" style="width:200px">
+    <option value="">Барлық мәртебе</option>
+    <option value="booked" {{ 'selected' if status == 'booked' }}>Белсенді</option>
+    <option value="done" {{ 'selected' if status == 'done' }}>Қабылданды</option>
+    <option value="cancelled" {{ 'selected' if status == 'cancelled' }}>Болдырылмады</option>
+  </select>
+  <input type="date" name="day" value="{{ day }}" style="width:180px">
+  <button class="btn btn-primary">Сүзу</button>
+  <a class="btn" href="{{ url_for('admin_appointments') }}">Тазалау</a>
+  <span class="muted">Табылды: {{ rows|length }}</span>
+</form>
+<div class="card" style="padding:0"><div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Күні, уақыты</th><th>Пациент</th><th>Дәрігер</th><th>Себебі</th><th>Мәртебе</th><th>Өзгерту</th></tr></thead>
+  <tbody>
+  {% for a in rows %}{% set st = appointment_status(a) %}
+    <tr>
+      <td style="white-space:nowrap">{{ a.slot_date|kzdate(false) }}, <b>{{ a.slot_time }}</b></td>
+      <td><b>{{ a.patient_name }}</b><div class="small muted">{{ a.patient_phone }}</div></td>
+      <td>{{ a.doctor_name }}<div class="small muted">{{ a.specialty }}</div></td>
+      <td class="muted small">{{ a.reason or '—' }}</td>
+      <td><span class="badge {{ st.color }}">{{ st.label }}</span></td>
+      <td>
+        <form method="post" action="{{ url_for('admin_appointment_status', appt_id=a.id) }}" class="row" style="flex-wrap:nowrap;gap:6px">
+          <input type="hidden" name="back" value="{{ request.full_path }}">
+          <select name="status" style="width:140px;padding:6px 8px">
+            <option value="booked" {{ 'selected' if a.status == 'booked' }}>Белсенді</option>
+            <option value="done" {{ 'selected' if a.status == 'done' }}>Қабылданды</option>
+            <option value="cancelled" {{ 'selected' if a.status == 'cancelled' }}>Болдырылмады</option>
+          </select>
+          <button class="btn btn-sm">OK</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}<tr><td colspan="6" class="empty">Жазылу табылмады.</td></tr>{% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

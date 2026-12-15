@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Жазылуды өзгерту{% endblock %}
+{% block content %}
+<div class="form" style="max-width:560px">
+  <p><a href="{{ url_for('cabinet') }}">← Кабинетке оралу</a></p>
+  <div class="card stack">
+    <h1>Жазылуды өзгерту</h1>
+    <div class="muted">{{ a.specialty_icon }} {{ a.doctor_name }} · {{ a.specialty }}<br>Қазіргі уақыт: <b style="color:var(--ink)">{{ a.slot_date|kzdate }}, {{ a.slot_time }}</b></div>
+    <form method="post">
+      <div class="field">
+        <label for="slot_id">Жаңа уақыт</label>
+        <select id="slot_id" name="slot_id">
+          <option value="{{ a.slot_id }}" selected>Өзгертпеу — {{ a.slot_date|kzdate }}, {{ a.slot_time }}</option>
+          {% for s in options %}<option value="{{ s.id }}">{{ s.slot_date|kzdate }}, {{ s.slot_time }}</option>{% endfor %}
+        </select>
+        <div class="hint">Тек осы дәрігердің бос уақыттары көрсетілген.</div>
+      </div>
+      <div class="field"><label for="reason">Қаралу себебі</label><textarea id="reason" name="reason">{{ a.reason }}</textarea></div>
+      <button class="btn btn-primary btn-lg">Сақтау</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

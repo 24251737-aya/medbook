@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ d.full_name }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('doctors') }}">← Дәрігерлер тізімі</a></p>
+<div class="grid" style="grid-template-columns: 340px 1fr; align-items:start">
+  <div class="card stack">
+    <div class="avatar lg">{{ initials(d.full_name) }}</div>
+    <div><h2 style="margin-bottom:6px">{{ d.full_name }}</h2><span class="tag">{{ d.icon }} {{ d.specialty }}</span></div>
+    <div class="meta" style="flex-direction:column;gap:6px">
+      <span>🎓 Тәжірибе: <b>{{ d.experience_years }} жыл</b></span>
+      <span>🚪 Кабинет: <b>{{ d.room }}</b></span>
+      <span>⏱ Қабылдау ұзақтығы: <b>30 минут</b></span>
+    </div>
+    <p class="muted" style="margin:0">{{ d.bio }}</p>
+    {% if not d.is_active %}<div class="flash error">Бұл дәрігер қазір қабылдамайды (белсенді емес).</div>{% endif %}
+  </div>
+  <div class="card">
+    <h2>Қабылдау кестесі</h2>
+    {% if days %}
+      <p class="muted">Күнді таңдаңыз, содан кейін бос уақытты басыңыз.</p>
+      <div class="days">
+        {% for day in days %}{% set sd = day|shortdate %}
+          <a class="day {{ 'active' if day == selected }}" href="{{ url_for('doctor', doctor_id=d.id, date=day) }}">
+            <small>{{ sd.weekday }}</small><b>{{ sd.day }}</b><small>{{ sd.month }} · {{ days[day]|length }}</small>
+          </a>
+        {% endfor %}
+      </div>
+      <h3 style="margin-top:20px">{{ selected|kzdate }}</h3>
+      <div class="slots">
+        {% for s in days[selected] %}
+          <a class="slot" href="{{ url_for('book', slot_id=s.id) }}">{{ s.slot_time }}</a>
+        {% endfor %}
+      </div>
+      <p class="hint" style="margin-top:14px">Тек бос уақыттар көрсетілген. Жазылу үшін жүйеге кіру керек.</p>
+    {% else %}
+      <div class="empty">Жақын күндері бос уақыт жоқ. Басқа дәрігерді таңдаңыз немесе кейінірек тексеріңіз.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

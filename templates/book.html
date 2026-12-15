@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Жазылуды растау{% endblock %}
+{% block content %}
+<div class="grid" style="grid-template-columns: 1fr 1fr; align-items:start; max-width:960px; margin:0 auto">
+  <div class="card stack">
+    <h1>Жазылуды растау</h1>
+    <div class="appt">
+      <div class="datebox">{% set sd = slot.slot_date|shortdate %}<b>{{ sd.day }}</b><span>{{ sd.month }}</span></div>
+      <div class="info">
+        <h3>{{ slot.doctor_name }}</h3>
+        <div class="muted">{{ slot.icon }} {{ slot.specialty }} · кабинет {{ slot.room }}</div>
+        <div><b>{{ slot.slot_date|kzdate }}, {{ slot.slot_time }}</b></div>
+      </div>
+    </div>
+    <form method="post" id="bookForm">
+      <div class="field">
+        <label for="reason">Қаралу себебі (белгілер)</label>
+        <textarea id="reason" name="reason" placeholder="Мысалы: екі күннен бері тамағым ауырады, қызуым 37,5">{{ reason }}</textarea>
+        <div class="hint">Міндетті емес, бірақ дәрігерге алдын ала дайындалуға көмектеседі.</div>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary btn-lg">Жазылуды растау</button>
+        <a class="btn btn-lg" href="{{ url_for('doctor', doctor_id=slot.doctor_id) }}">Артқа</a>
+      </div>
+    </form>
+  </div>
+  <div class="card stack">
+    <h3>🤖 ЖИ тексеруі</h3>
+    <p class="muted small" style="margin:0">Себепті жазсаңыз, ЖИ моделі белгілерге сай маманды болжап, таңдалған дәрігердің мамандығымен салыстырады.</p>
+    <div id="aiCheck" class="muted small">Себеп жазылған соң нәтиже осында шығады.</div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const doctorSpec = {{ slot.specialty|tojson }};
+const box = document.getElementById('aiCheck');
+const reason = document.getElementById('reason');
+let timer;
+async function check() {
+  const text = reason.value.trim();
+  if (text.length < 4) { box.textContent = 'Себеп жазылған соң нәтиже осында шығады.'; return; }
+  const r = await fetch('{{ url_for("api_predict") }}', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                                          body: JSON.stringify({text})});
+  const data = await r.json();
+  if (data.urgent) { box.innerHTML = '<div class="flash error">🚨 Шұғыл белгілер! Дереу 103 нөміріне қоңырау шалыңыз.</div>'; return; }
+  const top = data.top[0];
+  const match = top.specialty === doctorSpec;
+  const rows = data.top.map(t => `<div class="prob-row"><span>${t.specialty}</span><div class="prob-bar"><i style="width:${Math.round(t.confidence*100)}%"></i></div><b>${Math.round(t.confidence*100)}%</b></div>`).join('');
+  box.innerHTML = (match
+      ? `<div class="flash success">✅ Белгілеріңіз таңдалған маманға (${doctorSpec}) сәйкес келеді.</div>`
+      : `<div class="flash info">💡 ЖИ «${top.specialty}» маманын ұсынады. Сіз «${doctorSpec}» маманына жазылып жатырсыз — шешімді өзіңіз қабылдайсыз.</div>`)
+    + `<div class="prob">${rows}</div><p class="hint">⚠️ Бұл диагноз емес, тек бағыт.</p>`;
+}
+reason.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(check, 450); });
+if (reason.value) check();
+</script>
+{% endblock %}

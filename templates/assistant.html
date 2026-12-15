@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}ЖИ көмекші{% endblock %}
+{% block content %}
+<div class="chat-layout">
+  <div class="card chat">
+    <div class="chat-head">
+      <div class="avatar">🤖</div>
+      <div><b>MedBook ЖИ көмекшісі</b><div class="small muted">Белгілер бойынша маман ұсынады · емхана туралы сұрақтарға жауап береді</div></div>
+    </div>
+    <div class="messages" id="messages">
+      <div class="bubble bot">Сәлеметсіз бе! 👋 Мен MedBook емханасының ақпараттық көмекшісімін.
+Белгілеріңізді жазыңыз — қай маманға бару керегін ұсынып, бос уақыттарын көрсетемін. Емхана туралы сұрақтарға да жауап беремін.</div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="msg" placeholder="Мысалы: екі күннен бері тамағым ауырады" autocomplete="off" maxlength="500">
+      <button class="btn btn-primary">Жіберу</button>
+    </form>
+  </div>
+  <div class="stack">
+    <div class="card">
+      <h3>Мысал сұрақтар</h3>
+      <div class="suggest">
+        <button data-q="Тісім қатты қақсап ауырып тұр">🦷 Тісім қатты қақсап ауырып тұр</button>
+        <button data-q="Жүрегім қысып, қан қысымым жоғары">❤️ Жүрегім қысып, қан қысымым жоғары</button>
+        <button data-q="Басым айналып, ұйықтай алмаймын">🧠 Басым айналып, ұйықтай алмаймын</button>
+        <button data-q="Көзім қызарып, жасаурайды">👁️ Көзім қызарып, жасаурайды</button>
+        <button data-q="Жұмыс уақытыңыз қандай?">🕘 Жұмыс уақытыңыз қандай?</button>
+        <button data-q="Қабылдау бағасы қанша?">💳 Қабылдау бағасы қанша?</button>
+        <button data-q="Жазылуды қалай болдырмаймын?">❌ Жазылуды қалай болдырмаймын?</button>
+      </div>
+    </div>
+    <div class="card small muted">
+      <b style="color:var(--ink)">Қалай жұмыс істейді?</b><br>
+      Мәтін TF-IDF әдісімен санға айналады, ал scikit-learn логистикалық регрессия моделі алдымен сұрақтың
+      <b>ниетін</b>, кейін белгілер бойынша <b>маманды</b> анықтайды. Шұғыл белгілерді ережелер тауып, 103-ке бағыттайды.<br><br>
+      ⚠️ Көмекші диагноз қоймайды және дәрі тағайындамайды.
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const box = document.getElementById('messages');
+const form = document.getElementById('chatForm');
+const input = document.getElementById('msg');
+const bookUrl = "{{ url_for('book', slot_id=0) }}".replace(/0$/, '');
+const MONTHS = ['қаң','ақп','нау','сәу','мам','мау','шіл','там','қыр','қаз','қар','жел'];
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function add(html, cls) { const el = document.createElement('div'); el.className = cls; el.innerHTML = html; box.appendChild(el); box.scrollTop = box.scrollHeight; return el; }
+function fmt(d) { const [y, m, dd] = d.split('-'); return `${+dd} ${MONTHS[+m - 1]}`; }
+
+async function send(text) {
+  if (!text.trim()) return;
+  add(esc(text), 'bubble me');
+  input.value = '';
+  const typing = add('Көмекші жазып жатыр…', 'typing');
+  try {
+    const r = await fetch("{{ url_for('api_chat') }}", {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                                         body: JSON.stringify({message: text})});
+    const data = await r.json();
+    typing.remove();
+    let html = esc(data.reply);
+    if (data.intent === 'symptom' && data.confidence < 1) {
+      const all = [{specialty: data.specialty, confidence: data.confidence}, ...data.alternatives];
+      html += '<div class="prob">' + all.map(a => `<div class="prob-row"><span>${esc(a.specialty)}</span><div class="prob-bar"><i style="width:${Math.round(a.confidence*100)}%"></i></div><b>${Math.round(a.confidence*100)}%</b></div>`).join('') + '</div>';
+    }
+    html += `<div class="ai-meta">ниет: <b>${esc(data.intent)}</b>${data.confidence ? ' · сенімділік ' + Math.round(data.confidence*100) + '%' : ''}</div>`;
+    add(html, 'bubble bot' + (data.urgent ? ' urgent' : ''));
+    if (data.doctors && data.doctors.length) {
+      const docs = data.doctors.map(d => `<div class="rec-doc"><div><b>${esc(d.full_name)}</b><div class="small muted">${d.experience_years} жыл тәжірибе · каб. ${esc(d.room)}</div></div>
+        <div class="slots-mini">${d.slots.length ? d.slots.map(s => `<a href="${bookUrl}${s.id}?reason=${encodeURIComponent(text)}">${fmt(s.slot_date)} ${s.slot_time}</a>`).join('') : '<span class="small muted">бос уақыт жоқ</span>'}</div></div>`).join('');
+      add(`<div class="small muted" style="margin-bottom:4px">Ұсынылған дәрігерлер · ${esc(data.specialty)}</div>${docs}`, 'rec');
+    }
+  } catch (e) {
+    typing.remove();
+    add('Сервермен байланыс үзілді. Қайта көріңіз.', 'bubble bot urgent');
+  }
+}
+form.addEventListener('submit', e => { e.preventDefault(); send(input.value); });
+document.querySelectorAll('.suggest button').forEach(b => b.addEventListener('click', () => send(b.dataset.q)));
+</script>
+{% endblock %}

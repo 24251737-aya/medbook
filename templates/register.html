@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Тіркелу{% endblock %}
+{% block content %}
+<div class="form">
+  <div class="card stack">
+    <h1>Пациент ретінде тіркелу</h1>
+    <form method="post">
+      <div class="field"><label for="full_name">Аты-жөні</label><input type="text" id="full_name" name="full_name" value="{{ form.full_name or '' }}" required></div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" value="{{ form.email or '' }}" required></div>
+      <div class="field"><label for="phone">Телефон</label><input type="tel" id="phone" name="phone" value="{{ form.phone or '' }}" placeholder="+7 7__ ___ __ __"></div>
+      <div class="grid grid-2">
+        <div class="field"><label for="password">Құпиясөз</label><input type="password" id="password" name="password" required minlength="6"></div>
+        <div class="field"><label for="password2">Қайталаңыз</label><input type="password" id="password2" name="password2" required minlength="6"></div>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block">Тіркелу</button>
+    </form>
+    <p class="muted" style="margin:0">Аккаунтыңыз бар ма? <a href="{{ url_for('login') }}">Кіру</a></p>
+  </div>
+</div>
+{% endblock %}

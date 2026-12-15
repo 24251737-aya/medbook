@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Дәрігерлер{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div><h1>Дәрігерлер тізімі</h1><p class="muted" style="margin:0">Барлығы: {{ items|length }} дәрігер</p></div>
+  <form class="row" action="{{ url_for('doctors') }}">
+    {% if specialty_id %}<input type="hidden" name="specialty" value="{{ specialty_id }}">{% endif %}
+    <input type="text" name="q" value="{{ q }}" placeholder="Аты-жөні немесе мамандық" style="width:260px">
+    <button class="btn btn-primary">Іздеу</button>
+  </form>
+</div>
+<div class="filters">
+  <a class="chip {{ 'active' if not specialty_id }}" href="{{ url_for('doctors', q=q or None) }}">Барлығы</a>
+  {% for s in specialties %}
+    <a class="chip {{ 'active' if specialty_id == s.id }}" href="{{ url_for('doctors', specialty=s.id, q=q or None) }}">{{ s.icon }} {{ s.name }}</a>
+  {% endfor %}
+</div>
+{% if items %}
+<div class="grid grid-3">
+  {% for it in items %}{% set d = it.d %}
+  <div class="card doc">
+    <div class="doc-top">
+      <div class="avatar">{{ initials(d.full_name) }}</div>
+      <div><h3>{{ d.full_name }}</h3><span class="tag">{{ d.icon }} {{ d.specialty }}</span></div>
+    </div>
+    <div class="meta"><span>🎓 Тәжірибе: {{ d.experience_years }} жыл</span><span>🚪 Кабинет {{ d.room }}</span></div>
+    <div class="next-slot">
+      {% if it.next %}Ең жақын бос уақыт: <b>{{ it.next.slot_date|kzdate }}, {{ it.next.slot_time }}</b>
+      {% else %}<span class="muted">Жақын күндері бос уақыт жоқ</span>{% endif %}
+    </div>
+    <a class="btn btn-primary btn-block" href="{{ url_for('doctor', doctor_id=d.id) }}">Кестені көру және жазылу</a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty">Сұрауыңыз бойынша дәрігер табылмады. <a href="{{ url_for('doctors') }}">Барлық дәрігерлер</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,181 @@
+text,intent
+сәлем,greeting
+сәлеметсіз бе,greeting
+салем,greeting
+қайырлы күн,greeting
+қайырлы таң,greeting
+ассалаумағалейкум,greeting
+привет,greeting
+здравствуйте,greeting
+добрый день,greeting
+сәлем бот,greeting
+амансыз ба,greeting
+хай,greeting
+рахмет,thanks
+рақмет,thanks
+көп рахмет,thanks
+спасибо,thanks
+"рахмет, көмектестің",thanks
+рахмет түсіндім,thanks
+"керемет, рахмет",thanks
+благодарю,thanks
+сау бол,thanks
+рахмет сау болыңыз,thanks
+жарайсың рахмет,thanks
+ок рахмет,thanks
+дәрігерге қалай жазыламын,booking_howto
+қабылдауға қалай жазылуға болады,booking_howto
+дәрігерге жазылғым келеді,booking_howto
+как записаться к врачу,booking_howto
+онлайн жазылу қалай жасалады,booking_howto
+қабылдауға тіркелу,booking_howto
+запись на прием,booking_howto
+дәрігерге уақыт алу,booking_howto
+жазылу үшін не істеу керек,booking_howto
+кезекке қалай тұрамын,booking_howto
+сайт арқылы жазылу,booking_howto
+қабылдауға жазылып бересің бе,booking_howto
+жазылуды қалай болдырмаймын,cancel_howto
+жазылудан бас тарту,cancel_howto
+қабылдауды болдырмау,cancel_howto
+отменить запись,cancel_howto
+уақытты қалай ауыстырамын,cancel_howto
+жазылу уақытын өзгерту,cancel_howto
+перенести запись,cancel_howto
+қабылдауға бара алмаймын не істеймін,cancel_howto
+кезегімді жою,cancel_howto
+басқа күнге ауыстыру,cancel_howto
+жазылуды өшіру,cancel_howto
+бронды болдырмау,cancel_howto
+жұмыс уақыты қандай,working_hours
+сағат нешеде ашыласыздар,working_hours
+қашан жұмыс істейсіздер,working_hours
+демалыс күндері ашық па,working_hours
+график работы,working_hours
+во сколько открываетесь,working_hours
+сенбі күні жұмыс істейсіз бе,working_hours
+жексенбі ашық па,working_hours
+кешке дейін істейсіздер ме,working_hours
+емхана неше сағатқа дейін ашық,working_hours
+таңертең нешеде басталады,working_hours
+жұмыс кестесі,working_hours
+мекенжайларыңыз қандай,contacts
+емхана қайда орналасқан,contacts
+телефон нөмірі қандай,contacts
+адрес клиники,contacts
+как с вами связаться,contacts
+байланыс телефоны,contacts
+емханаға қалай барамын,contacts
+где вы находитесь,contacts
+электрондық поштаңыз,contacts
+мекенжай,contacts
+сізбен қалай байланысамын,contacts
+қай көшеде,contacts
+қабылдау бағасы қанша,price
+ақылы ма,price
+тегін бе,price
+стоимость приема,price
+сколько стоит консультация,price
+МӘМС бойынша тегін бе,price
+ОСМС бойынша қабылдау,price
+бағалар қандай,price
+консультация бағасы,price
+қанша төлеу керек,price
+ақысы қанша,price
+прайс,price
+қандай құжат алып келу керек,documents
+жеке куәлік керек пе,documents
+қабылдауға не алып бару керек,documents
+какие документы нужны,documents
+қабылдауға қалай дайындаламын,documents
+анализге қалай дайындалу керек,documents
+аш қарынға келу керек пе,documents
+жолдама керек пе,documents
+құжаттар тізімі,documents
+нужно ли направление,documents
+қабылдауға не керек,documents
+не дайындау керек,documents
+қандай дәрігерлер бар,doctors_list
+мамандар тізімі,doctors_list
+қандай мамандар қабылдайды,doctors_list
+какие врачи есть,doctors_list
+дәрігерлеріңіз кімдер,doctors_list
+қай мамандар бар,doctors_list
+список врачей,doctors_list
+барлық дәрігерлер,doctors_list
+дәрігерлер тізімін көрсет,doctors_list
+қандай бөлімдер бар,doctors_list
+мамандықтар,doctors_list
+кімге жазылуға болады,doctors_list
+сен кімсің,about_ai
+не істей аласың,about_ai
+бот не біледі,about_ai
+сен адамсың ба,about_ai
+что ты умеешь,about_ai
+көмекші не істейді,about_ai
+сен дәрігерсің бе,about_ai
+сен қалай жұмыс істейсің,about_ai
+ты бот,about_ai
+кім жасады сені,about_ai
+сен жасанды интеллектсің бе,about_ai
+қандай сұрақ қоюға болады,about_ai
+сәлем қалайсың,greeting
+сәлеметсіздер ме,greeting
+кеш жарық,greeting
+добрый вечер,greeting
+приветствую,greeting
+салам,greeting
+рахмет сізге,thanks
+үлкен рахмет,thanks
+спасибо большое,thanks
+жақсы екен рахмет,thanks
+рахмет көмек үшін,thanks
+мерси,thanks
+жазылуға көмектесші,booking_howto
+қабылдауға жазыл,booking_howto
+хочу записаться,booking_howto
+қалай тіркелемін,booking_howto
+дәрігерге кезек алу,booking_howto
+жазылу,booking_howto
+жазылудан шығу,cancel_howto
+отмена записи,cancel_howto
+қабылдау уақытын ауыстырғым келеді,cancel_howto
+жазылуды тоқтату,cancel_howto
+кезекті болдырмау,cancel_howto
+қалай отмена жасаймын,cancel_howto
+қашан ашық,working_hours
+сағат нешеге дейін,working_hours
+ашылу уақыты,working_hours
+режим работы,working_hours
+бүгін ашықсыздар ма,working_hours
+мейрам күндері жұмыс істейсіз бе,working_hours
+адрес,contacts
+телефон,contacts
+мекенжайы қайда,contacts
+номер телефона,contacts
+сіздер қайдасыздар,contacts
+қалай жетемін,contacts
+қанша тұрады,price
+ақша төлеу керек пе,price
+цена,price
+бағасы,price
+тегін қабылдау бар ма,price
+төлем,price
+құжат,documents
+документы,documents
+паспорт керек пе,documents
+сақтандыру полисі керек пе,documents
+медициналық карта керек пе,documents
+анализдерді алып келу керек пе,documents
+дәрігерлер,doctors_list
+мамандар,doctors_list
+врачи,doctors_list
+қандай дәрігер бар,doctors_list
+кімдер жұмыс істейді,doctors_list
+дәрігерлер құрамы,doctors_list
+сен не,about_ai
+ЖИ көмекші деген не,about_ai
+бот,about_ai
+кто ты,about_ai
+сен нені білесің,about_ai
+сенімен қалай сөйлесемін,about_ai

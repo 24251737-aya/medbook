@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Дәрігерді өңдеу' if editing else 'Жаңа дәрігер' }}{% endblock %}
+{% block content %}
+<h1>Әкімші панелі</h1>
+{% include "admin/_tabs.html" %}
+<div class="form" style="max-width:620px">
+  <div class="card stack">
+    <h2>{{ 'Дәрігерді өңдеу' if editing else 'Жаңа дәрігер қосу' }}</h2>
+    <form method="post">
+      <div class="field"><label for="full_name">Аты-жөні</label><input type="text" id="full_name" name="full_name" value="{{ d.full_name if d else '' }}" required></div>
+      <div class="grid grid-2">
+        <div class="field"><label for="specialty_id">Мамандығы</label>
+          <select id="specialty_id" name="specialty_id" required>
+            <option value="">— таңдаңыз —</option>
+            {% for s in specialties %}<option value="{{ s.id }}" {{ 'selected' if d and d.specialty_id == s.id }}>{{ s.icon }} {{ s.name }}</option>{% endfor %}
+          </select></div>
+        <div class="field"><label for="experience_years">Тәжірибесі (жыл)</label><input type="number" id="experience_years" name="experience_years" min="0" max="60" value="{{ d.experience_years if d else 0 }}" required></div>
+      </div>
+      <div class="field"><label for="room">Кабинет</label><input type="text" id="room" name="room" value="{{ d.room if d else '' }}"></div>
+      <div class="field"><label for="bio">Қысқаша сипаттама</label><textarea id="bio" name="bio">{{ d.bio if d else '' }}</textarea></div>
+      <div class="field"><label class="check"><input type="checkbox" name="is_active" {{ 'checked' if not d or d.is_active }}> Белсенді (пациенттер жазыла алады)</label></div>
+      <div class="row"><button class="btn btn-primary btn-lg">Сақтау</button><a class="btn btn-lg" href="{{ url_for('admin_doctors') }}">Бас тарту</a></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Жеке кабинет{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div><h1>Жеке кабинет</h1><p class="muted" style="margin:0">{{ user.full_name }} · {{ user.email }}{% if user.phone %} · {{ user.phone }}{% endif %}</p></div>
+  <div class="row">
+    <a class="btn" href="{{ url_for('profile') }}">⚙️ Профильді өңдеу</a>
+    <a class="btn btn-primary" href="{{ url_for('doctors') }}">+ Жаңа жазылу</a>
+  </div>
+</div>
+
+<div class="grid grid-3" style="margin-bottom:24px">
+  <div class="card stat"><div class="n">{{ upcoming|length }}</div><div class="l">Алдағы жазылулар</div></div>
+  <div class="card stat"><div class="n">{{ history|selectattr('status', 'equalto', 'done')|list|length }}</div><div class="l">Өткен қабылдаулар</div></div>
+  <div class="card stat"><div class="n">{{ upcoming|length + history|length }}</div><div class="l">Барлық жазылу</div></div>
+</div>
+
+<h2>Алдағы жазылулар</h2>
+{% if upcoming %}
+<div class="stack">
+  {% for a in upcoming %}{% set sd = a.slot_date|shortdate %}
+  <div class="card appt">
+    <div class="datebox"><b>{{ sd.day }}</b><span>{{ sd.month }}</span></div>
+    <div class="info">
+      <h3>{{ a.doctor_name }}</h3>
+      <div class="muted">{{ a.specialty_icon }} {{ a.specialty }} · кабинет {{ a.room }} · <b style="color:var(--ink)">{{ a.slot_date|kzdate }}, {{ a.slot_time }}</b></div>
+      {% if a.reason %}<div class="small muted">Себебі: {{ a.reason }}</div>{% endif %}
+    </div>
+    <div class="row">
+      <a class="btn btn-sm" href="{{ url_for('edit_appointment', appt_id=a.id) }}">Өзгерту</a>
+      <form method="post" action="{{ url_for('cancel_appointment', appt_id=a.id) }}" class="inline"
+            onsubmit="return confirm('Жазылуды болдырмайсыз ба?')">
+        <button class="btn btn-sm btn-danger">Болдырмау</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty">Алдағы жазылу жоқ. <a href="{{ url_for('doctors') }}">Дәрігерге жазылу</a> немесе <a href="{{ url_for('assistant_page') }}">ЖИ көмекшісінен сұрау</a>.</div>
+{% endif %}
+
+<h2 class="section">Жазылулар тарихы</h2>
+<div class="card" style="padding:0">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Күні</th><th>Дәрігер</th><th>Мамандық</th><th>Себебі</th><th>Мәртебе</th></tr></thead>
+    <tbody>
+    {% for a in history %}{% set st = appointment_status(a) %}
+      <tr><td>{{ a.slot_date|kzdate(false) }}, {{ a.slot_time }}</td><td>{{ a.doctor_name }}</td><td>{{ a.specialty }}</td>
+          <td class="muted">{{ a.reason or '—' }}</td><td><span class="badge {{ st.color }}">{{ st.label }}</span></td></tr>
+    {% else %}
+      <tr><td colspan="5" class="empty">Тарих әзірге бос.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

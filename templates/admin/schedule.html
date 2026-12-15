@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Қабылдау кестесі{% endblock %}
+{% block content %}
+<h1>Әкімші панелі</h1>
+{% include "admin/_tabs.html" %}
+<div class="grid" style="grid-template-columns: 320px 1fr; align-items:start">
+  <div class="stack">
+    <div class="card">
+      <form method="get" class="field" style="margin:0">
+        <label for="doctor_id">Дәрігер</label>
+        <select id="doctor_id" name="doctor_id" onchange="this.form.submit()">
+          {% for d in doctors %}<option value="{{ d.id }}" {{ 'selected' if d.id == doctor_id }}>{{ d.full_name }} — {{ d.specialty }}</option>{% endfor %}
+        </select>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Жұмыс күнін қосу</h3>
+      <form method="post">
+        <input type="hidden" name="doctor_id" value="{{ doctor_id }}">
+        <div class="field"><label for="day">Күні</label><input type="date" id="day" name="day" value="{{ tomorrow }}" required></div>
+        <div class="grid grid-2">
+          <div class="field"><label for="start">Басталуы</label><input type="time" id="start" name="start" value="09:00" required></div>
+          <div class="field"><label for="end">Аяқталуы</label><input type="time" id="end" name="end" value="13:00" required></div>
+        </div>
+        <div class="field"><label for="step">Бір қабылдау ұзақтығы</label>
+          <select id="step" name="step"><option value="15">15 мин</option><option value="20">20 мин</option><option value="30" selected>30 мин</option><option value="60">60 мин</option></select></div>
+        <button class="btn btn-primary btn-block">Уақыттарды құру</button>
+      </form>
+      <p class="hint">Жүйе аралықты бөліп, әр уақытты кестеге бөлек жол етіп жазады. Бар уақыттар қайталанбайды.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row between"><h3 style="margin:0">Алдағы кесте</h3>
+      <div class="small"><span class="slot-admin">09:00</span> бос · <span class="slot-admin booked">09:30</span> жазылған</div></div>
+    {% for day, slots in days.items() %}
+      <div style="margin-top:16px"><b>{{ day|kzdate }}</b> <span class="small muted">· {{ slots|selectattr('patient_name')|list|length }}/{{ slots|length }} жазылған</span></div>
+      <div>
+      {% for s in slots %}
+        <span class="slot-admin {{ 'booked' if s.patient_name }}" title="{{ s.patient_name or 'Бос' }}">{{ s.slot_time }}
+          {% if not s.patient_name %}<form method="post" action="{{ url_for('admin_slot_delete', slot_id=s.id) }}" class="inline"><button title="Уақытты жою">×</button></form>{% else %}<span style="padding:0 6px">👤</span>{% endif %}
+        </span>
+      {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">Бұл дәрігердің алдағы кестесі бос. Сол жақтағы форма арқылы жұмыс күнін қосыңыз.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
