@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 venv/
 medbook.db
+public.db*
+secret_key.txt
 .pytest_cache/
 .DS_Store
 .claude/

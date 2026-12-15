@@ -2,5 +2,7 @@
 venv
 __pycache__
 medbook.db
+public.db*
+secret_key.txt
 .pytest_cache
 .git

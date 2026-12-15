@@ -12,8 +12,8 @@
     <p class="muted" style="margin:0">Аккаунтыңыз жоқ па? <a href="{{ url_for('register', next=request.args.get('next')) }}">Тіркелу</a></p>
     <div class="demo-box">
       <b>Демо аккаунттар (MVP көрсету үшін):</b><br>
-      Пациент: patient@medbook.kz / patient123<br>
-      Әкімші: admin@medbook.kz / admin123
+      Пациент: patient@medbook.kz / patient123
+      {% if not config.PUBLIC %}<br>Әкімші: admin@medbook.kz / admin123{% endif %}
     </div>
   </div>
 </div>

@@ -34,6 +34,7 @@
   </div>
 </header>
 <main class="container">
+  {% if config.PUBLIC %}<div class="flash info" style="margin-top:16px">Бұл – оқу жобасы, нақты емхана емес. Шын аты-жөніңізді, телефоныңызды, ЖСН-іңізді жазбаңыз.</div>{% endif %}
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}<div class="flashes">{% for cat, m in messages %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}</div>{% endif %}
   {% endwith %}

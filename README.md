@@ -43,6 +43,15 @@ docker build -t medbook .
 docker run -p 5050:5050 medbook
 ```
 
+**Интернетке шығару (PythonAnywhere):**
+
+```bash
+git clone https://github.com/24251737-aya/medbook.git
+cd medbook && python3.13 setup_public.py   # әкімшінің жаңа құпиясөзін сұрайды
+```
+
+Web бетінде Python 3.13 «Manual configuration» таңдап, WSGI файлына жобаның `wsgi.py` файлын қосып, Reload басыңыз. Интернеттегі нұсқада төмендегі әкімші құпиясөзі жұмыс істемейді.
+
 ## Демо аккаунттар
 
 | Рөл | Email | Құпиясөз |
